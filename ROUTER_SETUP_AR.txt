@@ -1,0 +1,25 @@
+إعداد NOVYRA ROUTER — مرة واحدة فقط
+
+الهدف: عنوان Worker ثابت (workers.dev) يحتفظ بعنوان Cloudflare الحالي. التطبيق يسأل هذا العنوان الثابت عند التشغيل، لذلك لا تحتاج لإعادة تثبيت APK عند تغيير trycloudflare.
+
+1) افتح Cloudflare Dashboard ثم Workers & Pages وأنشئ Worker جديداً باسم novyra-router.
+2) افتح Edit code، امسح المحتوى، والصق محتوى الملف cloudflare-worker.js ثم Deploy.
+3) من Worker > Settings > Bindings أضف KV namespace binding:
+   Variable name: NOVYRA_CONFIG
+   KV namespace: أنشئ namespace جديداً باسم NOVYRA_CONFIG واختره.
+   ثم Deploy/Save.
+4) من Worker > Settings > Variables and Secrets أضف Secret باسم ADMIN_PASSWORD وضع نفس كلمة مرور إدارة NOVYRA.
+5) أضف Secret آخر باسم SIGNING_SECRET وضع قيمة طويلة عشوائية لا تشاركها (مثلاً 64 حرفاً عشوائياً).
+6) خذ عنوان Worker الثابت، شكله https://novyra-router.<اسم-حسابك>.workers.dev
+7) افتح public/router-config.js في ملفات المشروع وبدّل YOUR-WORKER-SUBDOMAIN بعنوان Worker الحقيقي. لا تضع كلمات السر في هذا الملف.
+8) ارفع المشروع إلى GitHub وشغّل Actions لبناء APK. هذه النسخة تحمل الواجهة محلياً، فلا تعتمد على رابط النفق لفتح التطبيق.
+9) شغّل سيرفر Node على هاتفك وافتح Cloudflare Tunnel له. في لوحة NOVYRA السرية (ضغط شعار NOVYRA خمس مرات) سجّل الدخول بنفس ADMIN_PASSWORD، ثم ألصق رابط trycloudflare الحالي واضغط تحديث الرابط عند الجميع.
+
+عند إنشاء نفق جديد لاحقاً: افتح التطبيق، ادخل لوحة الإدارة السرية، وضع الرابط الجديد فقط. كل النسخ المثبتة التي تحتوي على عنوان Worker نفسه ستجلب الرابط الجديد دون APK جديد.
+
+تنبيهات مهمة:
+- هذا لا يجعل سيرفر Node يعمل وحده؛ الهاتف الذي يشغّل Node وcloudflared يجب أن يبقى متصلاً، أو استضف السيرفر على استضافة دائمة.
+- أثناء توقف السيرفر أو انقطاع الإنترنت لن تعمل ميزات التطبيق.
+- لا تحذف Worker أو KV ولا تغيّر عنوان workers.dev. إذا تغيّر عنوان Worker، يلزم تحديث router-config.js وبناء APK مرة أخرى.
+- لا تشارك ADMIN_PASSWORD أو SIGNING_SECRET.
+- Worker يقبل فقط روابط trycloudflare.com في إعداد URL لتقليل الأخطاء.

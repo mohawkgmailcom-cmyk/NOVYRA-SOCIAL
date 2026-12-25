@@ -1,0 +1,16 @@
+بناء APK عبر GitHub Actions — NOVYRA Router
+
+قبل البناء لأول مرة:
+1. أكمل إعداد Cloudflare Worker وKV حسب ROUTER_SETUP_AR.txt.
+2. افتح public/router-config.js وضع عنوان Worker الثابت الحقيقي في NOVYRA_ROUTER_URL.
+3. ارفع محتويات المجلد إلى GitHub بما فيها مجلد .github.
+4. افتح GitHub > Actions > Build NOVYRA Android APK > Run workflow.
+5. بعد النجاح افتح التشغيل ثم Artifacts > NOVYRA-Android-APK.
+
+مهم:
+- هذه النسخة تحمل ملفات الواجهة داخل APK ولا تحتاج رابط النفق لفتح الواجهة.
+- رابط Worker الثابت هو عنوان اكتشاف السيرفر. لا تغيّره بعد توزيع APK.
+- عند تغيّر رابط trycloudflare، افتح لوحة الإدارة السرية داخل التطبيق (اضغط شعار NOVYRA خمس مرات)، سجل الدخول، أدخل الرابط الجديد واضغط «تحديث الرابط عند الجميع».
+- لا تحتاج إعادة بناء APK لمجرد تغيير رابط trycloudflare.
+- السيرفر Node.js وCloudflare Tunnel يجب أن يظلا يعملان. إذا توقف الهاتف أو السيرفر فلن تكون الخدمة متاحة حتى يعود الاتصال.
+- لا ترفع مجلد data/ ولا كلمات المرور أو أسرار Worker إلى GitHub.

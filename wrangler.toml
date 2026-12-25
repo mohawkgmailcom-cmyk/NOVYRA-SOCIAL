@@ -1,0 +1,7 @@
+name = "novyra-router"
+main = "cloudflare-worker.js"
+compatibility_date = "2026-12-25"
+
+[[kv_namespaces]]
+binding = "NOVYRA_CONFIG"
+id = "PASTE_YOUR_KV_NAMESPACE_ID_HERE"
